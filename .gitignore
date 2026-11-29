@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
+medicine_images/
+.env
+.streamlit/secrets.toml
