@@ -40,6 +40,32 @@ html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
 [data-testid="stTabs"] button { font-weight:600; }
 input, textarea { border-radius:9px !important; }
 hr { border-color:#e6edf4; }
+/* Quick Actions: make these buttons visibly clickable */
+.st-key-quick_actions .stButton > button {
+    background: #193451 !important;
+    color: #ffffff !important;
+    border: 1px solid #193451 !important;
+    border-radius: 10px !important;
+    min-height: 50px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 3px 9px rgba(19, 36, 61, 0.10) !important;
+    transition: all 0.18s ease-in-out !important;
+}
+.st-key-quick_actions .stButton > button p {
+    color: #ffffff !important;
+}
+.st-key-quick_actions .stButton > button:hover {
+    background: #244b70 !important;
+    border-color: #244b70 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(19, 36, 61, 0.18) !important;
+}
+.st-key-quick_actions .stButton > button:focus {
+    outline: 2px solid #6ba8d6 !important;
+    outline-offset: 2px !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -228,19 +254,20 @@ if st.session_state.page == "Dashboard":
     with c4: stat_card("Expiry Alerts", stats.get("expired", 0) + stats.get("expiring_soon", 0), "Expired or expiring soon")
     st.write("")
     section_heading("Quick Actions")
-    a, b, c = st.columns(3)
-    if a.button("Identify Medicine", use_container_width=True):
-        st.session_state.page = "Identify Medicine"
-        st.session_state.navigation_radio = "Identify Medicine"
-        st.rerun()
-    if b.button("Register Medicine", use_container_width=True):
-        st.session_state.page = "Register Medicine"
-        st.session_state.navigation_radio = "Register Medicine"
-        st.rerun()
-    if c.button("Manage Family", use_container_width=True):
-        st.session_state.page = "Family Members"
-        st.session_state.navigation_radio = "Family Members"
-        st.rerun()
+    with st.container(key="quick_actions"):
+        a, b, c = st.columns(3)
+        if a.button("Identify Medicine", use_container_width=True):
+            st.session_state.page = "Identify Medicine"
+            st.session_state.navigation_radio = "Identify Medicine"
+            st.rerun()
+        if b.button("Register Medicine", use_container_width=True):
+            st.session_state.page = "Register Medicine"
+            st.session_state.navigation_radio = "Register Medicine"
+            st.rerun()
+        if c.button("Manage Family", use_container_width=True):
+            st.session_state.page = "Family Members"
+            st.session_state.navigation_radio = "Family Members"
+            st.rerun()
     st.write("")
     left, right = st.columns([1.4, 1])
     with left:
